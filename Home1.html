@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Food Slider</title>
+
+<style>
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background:#000;
+    overflow:hidden;
+}
+
+/* ===== TOP BAR ===== */
+.top-bar{
+    position:fixed;
+    top:0;
+    right:0;
+    width:100%;
+    display:flex;
+    justify-content:flex-end;
+    gap:20px;
+    padding:16px 24px;
+    z-index:100;
+}
+
+.top-bar button{
+    padding:10px 22px;
+    border:none;
+    background:linear-gradient(135deg,#ff6f00,#ff9800);
+    color:#fff;
+    font-size:14px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.top-bar button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 15px rgba(255,111,0,0.5);
+}
+
+/* ===== SLIDER ===== */
+.slider{
+    width:100vw;
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+}
+
+/* ===== SLIDES ===== */
+.slides{
+    display:flex;
+    height:100%;
+    transition:transform 1s ease-in-out;
+}
+
+.slide{
+    min-width:100vw;
+    height:100vh;
+    position:relative;
+    background-size:cover;
+    background-position:center;
+}
+
+/* Background images */
+.slide1{background-image:url("swiggy4.jpg");}
+.slide2{background-image:url("swiggy1.jpg");}
+.slide3{background-image:url("swiggy3.jpg");}
+
+/* ===== OVERLAY ===== */
+.slide::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.2));
+}
+
+/* ===== CONTENT ===== */
+.content{
+    position:absolute;
+    bottom:80px;
+    left:60px;
+    color:#fff;
+    max-width:420px;
+    z-index:2;
+    animation:fadeUp 1s ease;
+}
+
+.content h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.content p{
+    font-size:16px;
+    margin-bottom:20px;
+    line-height:1.5;
+}
+
+/* ===== BUTTON ===== */
+.content button{
+    padding:14px 34px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(135deg,#ff6f00,#ff9800);
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.content button:hover{
+    background:#fff;
+    color:#ff6f00;
+    transform:scale(1.08);
+    box-shadow:0 10px 20px rgba(0,0,0,0.4);
+}
+
+/* ===== NAV DOTS ===== */
+.dots{
+    position:absolute;
+    bottom:25px;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    z-index:5;
+}
+
+.dots span{
+    width:12px;
+    height:12px;
+    background:#aaa;
+    border-radius:50%;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.dots span.active{
+    background:#ff6f00;
+    transform:scale(1.3);
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+    .content{
+        left:20px;
+        bottom:60px;
+        max-width:90%;
+    }
+
+    .content h1{
+        font-size:26px;
+    }
+
+    .content p{
+        font-size:14px;
+    }
+
+    .top-bar{
+        padding:10px 15px;
+    }
+
+    .top-bar button{
+        font-size:12px;
+        padding:8px 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <button onclick="location.href='admin.html'">Admin Login</button>
+    <button onclick="location.href='Feedback.html'">Feedback</button>
+</div>
+
+<!-- SLIDER -->
+<div class="slider">
+    <div class="slides" id="slides">
+
+        <div class="slide slide1">
+            <div class="content">
+                <h1>Delicious Food</h1>
+                <p>Order your favorite meals anytime, anywhere.</p>
+                <button onclick="location.href='Order.html'">Order Now</button>
+            </div>
+        </div>
+
+        <div class="slide slide2">
+            <div class="content">
+                <h1>Fast Delivery</h1>
+                <p>Hot & fresh food delivered to your doorstep.</p>
+                <button>View Menu</button>
+            </div>
+        </div>
+
+        <div class="slide slide3">
+            <div class="content">
+                <h1>Best Offers</h1>
+                <p>Save more with exciting discounts & deals.</p>
+                <button>Explore Offers</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- DOTS -->
+    <div class="dots" id="dots">
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+    </div>
+</div>
+
+<script>
+const slides = document.getElementById("slides");
+const dots = document.querySelectorAll(".dots span");
+let index = 0;
+
+/* AUTO SLIDE */
+setInterval(()=>{
+    index = (index + 1) % 3;
+    updateSlider();
+},4000);
+
+/* DOT CLICK */
+dots.forEach((dot,i)=>{
+    dot.onclick = ()=>{
+        index = i;
+        updateSlider();
+    };
+});
+
+function updateSlider(){
+    slides.style.transform = `translateX(-${index * 100}vw)`;
+    dots.forEach(d=>d.classList.remove("active"));
+    dots[index].classList.add("active");
+}
+</script>
+
+</body>
+</html>

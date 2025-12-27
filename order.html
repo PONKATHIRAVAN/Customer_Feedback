@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swiggy Order Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+/* ===== Navbar ===== */
+.navbar{
+    background:#ff6f00;
+    color:white;
+    padding:15px 20px;
+    font-size:22px;
+    font-weight:bold;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.navbar button{
+    padding:8px 14px;
+    border:none;
+    background:white;
+    color:#ff6f00;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* ===== Layout ===== */
+.container{
+    display:flex;
+    gap:20px;
+    padding:20px;
+}
+
+/* ===== Menu ===== */
+.menu{
+    flex:3;
+}
+
+.restaurant{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.menu-item{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:15px;
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.menu-item img{
+    width:100px;
+    height:80px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.menu-info{
+    flex:1;
+}
+
+.menu-item button{
+    padding:8px 16px;
+    background:#ff6f00;
+    border:none;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* ===== Cart ===== */
+.cart{
+    flex:1;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    position:sticky;
+    top:20px;
+    display:none;
+}
+
+.cart h2{
+    margin-bottom:10px;
+}
+
+.cart-item{
+    display:flex;
+    gap:10px;
+    margin-bottom:10px;
+    align-items:center;
+}
+
+.cart-item img{
+    width:50px;
+    height:40px;
+    border-radius:6px;
+}
+
+.cart-info{
+    flex:1;
+    font-size:14px;
+}
+
+.qty{
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.qty button{
+    width:25px;
+    height:25px;
+    border:none;
+    background:#ff6f00;
+    color:white;
+    cursor:pointer;
+    border-radius:4px;
+}
+
+/* ===== Bill ===== */
+.bill{
+    margin-top:10px;
+    font-size:14px;
+}
+
+.bill div{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:6px;
+}
+
+.bill .grand{
+    font-weight:bold;
+    font-size:16px;
+}
+
+/* ===== Buttons ===== */
+.order-btn{
+    width:100%;
+    margin-top:10px;
+    padding:12px;
+    background:#ff6f00;
+    border:none;
+    color:white;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.cancel-btn{
+    width:100%;
+    margin-top:8px;
+    padding:10px;
+    background:#ccc;
+    border:none;
+    color:#333;
+    border-radius:6px;
+    font-size:15px;
+    cursor:pointer;
+}
+
+/* ===== Footer ===== */
+.footer{
+    background:#222;
+    color:#ccc;
+    padding:20px;
+    text-align:center;
+    margin-top:30px;
+}
+
+/* ===== Media Query ===== */
+@media(max-width:768px){
+    .container{
+        flex-direction:column;
+    }
+
+    .cart{
+        position:fixed;
+        bottom:0;
+        left:0;
+        width:100%;
+        max-height:70vh;
+        overflow-y:auto;
+        border-radius:15px 15px 0 0;
+        z-index:10;
+    }
+
+    .menu{
+        margin-bottom:330px;
+    }
+
+    .navbar{
+        font-size:18px;
+    }
+
+    .order-btn,
+    .cancel-btn{
+        font-size:14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    Menu
+    <button onclick="toggleCart()">View Order Box</button>
+</div>
+
+<div class="container">
+
+    <!-- Menu -->
+    <div class="menu">
+
+        <div class="restaurant">
+            <h2>Pizza Hut</h2>
+            <p>Italian • 30 mins</p>
+        </div>
+
+        <div class="menu-item">
+            <img src="PIZZA-MARGHERITA.jpg">
+            <div class="menu-info">
+                <h3>Margherita Pizza</h3>
+                <p>₹199</p>
+            </div>
+            <button onclick="addItem('Margherita Pizza',199,'PIZZA-MARGHERITA.jpg')">ADD</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="Veg Supreme.jpg">
+            <div class="menu-info">
+                <h3>Veg Supreme</h3>
+                <p>₹249</p>
+            </div>
+            <button onclick="addItem('Veg Supreme',249,'Veg Supreme.jpg')">ADD</button>
+        </div>
+
+         <div class="menu-item">
+            <img src="Chicken Tikka.jpg">
+            <div class="menu-info">
+                <h3>Chicken Tikka</h3>
+                <p>₹299</p>
+            </div>
+            <button onclick="addItem('Veg Supreme',249,'Veg Supreme.jpg')">ADD</button>
+        </div>
+
+
+    </div>
+
+    <!-- Cart -->
+    <div class="cart" id="cartBox">
+        <h2>Order Box</h2>
+        <div id="cartItems"></div>
+
+        <div class="bill">
+            <div><span>Subtotal</span><span>₹<span id="subtotal">0</span></span></div>
+            <div><span>GST (5%)</span><span>₹<span id="gst">0</span></span></div>
+            <div><span>Parcel</span><span>₹<span id="parcel">0</span></span></div>
+            <div><span>Delivery</span><span>₹<span id="delivery">0</span></span></div>
+            <hr>
+            <div class="grand"><span>Total</span><span>₹<span id="total">0</span></span></div>
+        </div>
+
+        <button class="order-btn" onclick="placeOrder()">Place Order</button>
+        <button class="cancel-btn" onclick="cancelOrder()">Cancel Order</button>
+    </div>
+
+</div>
+
+<div class="footer">
+    <p>© 2025 Swiggy Thank You Your Order </p>
+</div>
+
+<script>
+let cart = [];
+const GST_RATE = 0.05;
+const PARCEL_CHARGE = 20;
+const DELIVERY_CHARGE = 40;
+
+function toggleCart(){
+    const cartBox = document.getElementById("cartBox");
+    cartBox.style.display = cartBox.style.display === "none" ? "block" : "none";
+}
+
+function addItem(name, price, img){
+    let item = cart.find(i => i.name === name);
+    if(item){
+        item.qty++;
+    }else{
+        cart.push({name, price, img, qty:1});
+    }
+    renderCart();
+    document.getElementById("cartBox").style.display = "block";
+}
+
+function changeQty(name, val){
+    let item = cart.find(i => i.name === name);
+    item.qty += val;
+    if(item.qty <= 0){
+        cart = cart.filter(i => i.name !== name);
+    }
+    renderCart();
+}
+
+function renderCart(){
+    const cartItems = document.getElementById("cartItems");
+    cartItems.innerHTML = "";
+    let subtotal = 0;
+
+    cart.forEach(item=>{
+        subtotal += item.price * item.qty;
+        cartItems.innerHTML += `
+        <div class="cart-item">
+            <img src="${item.img}">
+            <div class="cart-info">${item.name}<br>₹${item.price}</div>
+            <div class="qty">
+                <button onclick="changeQty('${item.name}',-1)">−</button>
+                ${item.qty}
+                <button onclick="changeQty('${item.name}',1)">+</button>
+            </div>
+        </div>`;
+    });
+
+    let gst = subtotal ? Math.round(subtotal * GST_RATE) : 0;
+    let parcel = subtotal ? PARCEL_CHARGE : 0;
+    let delivery = subtotal ? DELIVERY_CHARGE : 0;
+
+    document.getElementById("subtotal").textContent = subtotal;
+    document.getElementById("gst").textContent = gst;
+    document.getElementById("parcel").textContent = parcel;
+    document.getElementById("delivery").textContent = delivery;
+    document.getElementById("total").textContent = subtotal + gst + parcel + delivery;
+}
+
+function placeOrder(){
+    if(cart.length === 0){
+        alert("Please add items to cart");
+        return;
+    }
+    alert("✅ Order Successfully Placed!");
+    cancelOrder();
+}
+
+function cancelOrder(){
+    cart = [];
+    renderCart();
+    document.getElementById("cartBox").style.display = "none";
+}
+</script>
+
+</body>
+</html>
